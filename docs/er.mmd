@@ -1,0 +1,49 @@
+erDiagram
+    weapon ||--o{ skin : "has (fk_skin_weapon)"
+    skin ||--o{ skin_color : "has (fk_skin_color_skin)"
+    color ||--o{ skin_color : "assigned to (fk_skin_color_color)"
+    skin ||--o{ skin_offer : "listed in (fk_skin_offer_skin)"
+    marketplace ||--o{ skin_offer : "hosts (fk_skin_offer_marketplace)"
+
+    weapon {
+        bigint weapon_id PK
+        text weapon_name UK "NOT NULL"
+        text category "NOT NULL"
+        text loadout_slot "NOT NULL"
+        text team_side "NOT NULL"
+    }
+
+    skin {
+        bigint skin_id PK
+        bigint weapon_id FK, UK "NOT NULL"
+        text skin_name UK "NOT NULL"
+        text rarity "NOT NULL"
+        smallint release_year "NOT NULL"
+    }
+
+    color {
+        bigint color_id PK
+        text color_name UK "NOT NULL"
+    }
+
+    skin_color {
+        bigint skin_id PK, FK "NOT NULL"
+        bigint color_id PK, FK "NOT NULL"
+    }
+
+    marketplace {
+        bigint marketplace_id PK
+        text marketplace_name UK "NOT NULL"
+        text venue_tier "NOT NULL"
+    }
+
+    skin_offer {
+        bigint skin_offer_id PK
+        bigint skin_id FK "NOT NULL"
+        bigint marketplace_id FK "NOT NULL"
+        text full_market_name "NOT NULL"
+        text exterior "NOT NULL"
+        boolean is_stattrak "NOT NULL, DEFAULT false"
+        boolean is_souvenir "NOT NULL, DEFAULT false"
+        numeric_12_2 price_usd "NOT NULL"
+    }
